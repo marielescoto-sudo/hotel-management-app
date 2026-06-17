@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏨 Sistema de Gestão Hoteleira - Planejamento de Eventos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🏨 Sistema de Gestão Hoteleira</h1>
+                <p>Planejamento de Eventos e Geração de Ordens de Serviço</p>
+            </div>
+        </header>
+
+        <main>
+            <!-- Abas de Eventos -->
+            <div class="tabs-container">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="casamentos">💍 Casamentos</button>
+                    <button class="tab-btn" data-tab="aniversarios">🎂 Aniversários</button>
+                    <button class="tab-btn" data-tab="corporativos">💼 Corporativos</button>
+                    <button class="tab-btn" data-tab="jantares">🍽️ Jantares</button>
+                </div>
+            </div>
+
+            <!-- Formulário -->
+            <div class="form-container">
+                <h2>📝 Preencha os Dados do Evento</h2>
+                <form id="eventForm">
+                    <div class="form-group">
+                        <label for="eventType">Tipo de Evento *</label>
+                        <select id="eventType" required>
+                            <option value="">Selecione o tipo</option>
+                            <option value="casamentos">💍 Casamentos</option>
+                            <option value="aniversarios">🎂 Aniversários</option>
+                            <option value="corporativos">💼 Eventos Corporativos</option>
+                            <option value="jantares">🍽️ Jantares Comemorativos</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="guests">Número de Convidados *</label>
+                            <input type="number" id="guests" min="1" max="250" placeholder="Ex: 100" required>
+                            <small>Máximo: 250 pessoas</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="days">Duração (Dias) *</label>
+                            <input type="number" id="days" min="1" placeholder="Ex: 1" required>
+                            <small>2+ dias = 10% desconto na locação</small>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="date">Data do Evento *</label>
+                            <input type="date" id="date" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="time">Horário de Início *</label>
+                            <input type="time" id="time" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="buffet">Pacote de Alimentos *</label>
+                            <select id="buffet" required>
+                                <option value="">Selecione o pacote</option>
+                                <option value="ouro">🥇 Buffet Ouro - R$ 120,00/pessoa</option>
+                                <option value="premium">👑 Buffet Premium - R$ 160,00/pessoa</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bebidas">Pacote de Bebidas *</label>
+                            <select id="bebidas" required>
+                                <option value="">Selecione o pacote</option>
+                                <option value="standard">📦 Bebidas Standard - R$ 40,00/pessoa</option>
+                                <option value="premium">🍾 Bebidas Premium - R$ 70,00/pessoa</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">📊 Calcular e Gerar O.S.</button>
+                        <button type="reset" class="btn-secondary">🔄 Limpar</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Resultado -->
+            <div id="resultContainer" class="result-container hidden">
+                <div class="result-header">
+                    <h2>✅ Ordem de Serviço Gerada com Sucesso</h2>
+                    <button id="downloadBtn" class="btn-download">📥 Baixar O.S.</button>
+                </div>
+                <div id="resultContent" class="result-content"></div>
+            </div>
+
+            <!-- Mensagem de Erro -->
+            <div id="errorContainer" class="error-container hidden">
+                <div class="error-content">
+                    <h3>❌ Erro ao Processar</h3>
+                    <p id="errorMessage"></p>
+                </div>
+            </div>
+
+            <!-- Loading -->
+            <div id="loadingContainer" class="loading-container hidden">
+                <div class="spinner"></div>
+                <p>Calculando dados do evento...</p>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>🏨 Sistema de Gestão Hoteleira | Desenvolvido para Gerentes de Eventos</p>
+            <p><small>Estimativa preliminar sujeita à disponibilidade de agenda e insumos.</small></p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
