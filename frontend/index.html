@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🏨 Sistema de Gestão Hoteleira - Planejamento de Eventos</title>
+    <title>Sistema de Gestão Hoteleira - Event Management</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,118 +12,308 @@
         <header class="header">
             <div class="header-content">
                 <h1>🏨 Sistema de Gestão Hoteleira</h1>
-                <p>Planejamento de Eventos e Geração de Ordens de Serviço</p>
+                <p class="subtitle">Planeje seus eventos com precisão e elegância</p>
             </div>
         </header>
 
-        <main>
-            <!-- Abas de Eventos -->
-            <div class="tabs-container">
-                <div class="tabs">
-                    <button class="tab-btn active" data-tab="casamentos">💍 Casamentos</button>
-                    <button class="tab-btn" data-tab="aniversarios">🎂 Aniversários</button>
-                    <button class="tab-btn" data-tab="corporativos">💼 Corporativos</button>
-                    <button class="tab-btn" data-tab="jantares">🍽️ Jantares</button>
-                </div>
-            </div>
+        <!-- Navigation Tabs -->
+        <nav class="tabs-container">
+            <button class="tab-button active" data-tab="casamentos">
+                <span class="tab-icon">💒</span> Casamentos
+            </button>
+            <button class="tab-button" data-tab="aniversarios">
+                <span class="tab-icon">🎂</span> Aniversários
+            </button>
+            <button class="tab-button" data-tab="corporativos">
+                <span class="tab-icon">🏢</span> Corporativos
+            </button>
+            <button class="tab-button" data-tab="jantares">
+                <span class="tab-icon">🍽️</span> Jantares
+            </button>
+        </nav>
 
-            <!-- Formulário -->
-            <div class="form-container">
-                <h2>📝 Preencha os Dados do Evento</h2>
-                <form id="eventForm">
-                    <div class="form-group">
-                        <label for="eventType">Tipo de Evento *</label>
-                        <select id="eventType" required>
-                            <option value="">Selecione o tipo</option>
-                            <option value="casamentos">💍 Casamentos</option>
-                            <option value="aniversarios">🎂 Aniversários</option>
-                            <option value="corporativos">💼 Eventos Corporativos</option>
-                            <option value="jantares">🍽️ Jantares Comemorativos</option>
-                        </select>
-                    </div>
-
-                    <div class="form-row">
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- CASAMENTOS TAB -->
+            <section class="tab-content active" id="casamentos">
+                <div class="tab-theme casamentos">
+                    <h2>💒 Planejamento de Casamento</h2>
+                    <form class="event-form">
                         <div class="form-group">
-                            <label for="guests">Número de Convidados *</label>
-                            <input type="number" id="guests" min="1" max="250" placeholder="Ex: 100" required>
-                            <small>Máximo: 250 pessoas</small>
+                            <label for="casamento-pessoas">Número de Pessoas:</label>
+                            <input type="number" id="casamento-pessoas" min="1" max="500" value="100" required>
+                            <span class="info-text">Capacidade máxima: 250 pessoas por salão</span>
                         </div>
 
                         <div class="form-group">
-                            <label for="days">Duração (Dias) *</label>
-                            <input type="number" id="days" min="1" placeholder="Ex: 1" required>
-                            <small>2+ dias = 10% desconto na locação</small>
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="date">Data do Evento *</label>
-                            <input type="date" id="date" required>
+                            <label for="casamento-data">Data do Evento:</label>
+                            <input type="date" id="casamento-data" required>
                         </div>
 
                         <div class="form-group">
-                            <label for="time">Horário de Início *</label>
-                            <input type="time" id="time" required>
-                        </div>
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="buffet">Pacote de Alimentos *</label>
-                            <select id="buffet" required>
-                                <option value="">Selecione o pacote</option>
-                                <option value="ouro">🥇 Buffet Ouro - R$ 120,00/pessoa</option>
-                                <option value="premium">👑 Buffet Premium - R$ 160,00/pessoa</option>
+                            <label for="casamento-dias">Duração do Evento:</label>
+                            <select id="casamento-dias">
+                                <option value="1">1 Dia</option>
+                                <option value="2">2 Dias</option>
+                                <option value="3">3 Dias</option>
                             </select>
                         </div>
 
                         <div class="form-group">
-                            <label for="bebidas">Pacote de Bebidas *</label>
-                            <select id="bebidas" required>
-                                <option value="">Selecione o pacote</option>
-                                <option value="standard">📦 Bebidas Standard - R$ 40,00/pessoa</option>
-                                <option value="premium">🍾 Bebidas Premium - R$ 70,00/pessoa</option>
+                            <label>Pacote de Alimentos:</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="casamento-buffet" value="ouro" checked>
+                                    Buffet Ouro (R$ 120/pessoa)
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="casamento-buffet" value="premium">
+                                    Buffet Premium (R$ 160/pessoa)
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Pacote de Bebidas:</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="casamento-bebidas" value="standard" checked>
+                                    Pacote Standard (R$ 40/pessoa)
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="casamento-bebidas" value="premium">
+                                    Pacote Premium (R$ 70/pessoa)
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="casamento-decoracao">Adicionar Decoração Premium:</label>
+                            <input type="checkbox" id="casamento-decoracao">
+                            <span class="info-text">+R$ 2.000,00</span>
+                        </div>
+
+                        <button type="button" class="btn-calculate" onclick="calcularCasamento()">Calcular Orçamento</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- ANIVERSÁRIOS TAB -->
+            <section class="tab-content" id="aniversarios">
+                <div class="tab-theme aniversarios">
+                    <h2>🎂 Planejamento de Aniversário</h2>
+                    <form class="event-form">
+                        <div class="form-group">
+                            <label for="aniversario-pessoas">Número de Pessoas:</label>
+                            <input type="number" id="aniversario-pessoas" min="1" max="500" value="80" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="aniversario-data">Data do Evento:</label>
+                            <input type="date" id="aniversario-data" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="aniversario-dias">Duração do Evento:</label>
+                            <select id="aniversario-dias">
+                                <option value="1" selected>1 Dia</option>
+                                <option value="2">2 Dias</option>
+                                <option value="3">3 Dias</option>
                             </select>
                         </div>
-                    </div>
 
-                    <div class="form-actions">
-                        <button type="submit" class="btn-primary">📊 Calcular e Gerar O.S.</button>
-                        <button type="reset" class="btn-secondary">🔄 Limpar</button>
-                    </div>
-                </form>
-            </div>
+                        <div class="form-group">
+                            <label>Pacote de Alimentos:</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="aniversario-buffet" value="ouro" checked>
+                                    Buffet Ouro (R$ 120/pessoa)
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="aniversario-buffet" value="premium">
+                                    Buffet Premium (R$ 160/pessoa)
+                                </label>
+                            </div>
+                        </div>
 
-            <!-- Resultado -->
-            <div id="resultContainer" class="result-container hidden">
-                <div class="result-header">
-                    <h2>✅ Ordem de Serviço Gerada com Sucesso</h2>
-                    <button id="downloadBtn" class="btn-download">📥 Baixar O.S.</button>
+                        <div class="form-group">
+                            <label>Pacote de Bebidas:</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="aniversario-bebidas" value="standard" checked>
+                                    Pacote Standard (R$ 40/pessoa)
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="aniversario-bebidas" value="premium">
+                                    Pacote Premium (R$ 70/pessoa)
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="aniversario-bolo">Adicionar Bolo Personalizado:</label>
+                            <input type="checkbox" id="aniversario-bolo">
+                            <span class="info-text">+R$ 500,00</span>
+                        </div>
+
+                        <button type="button" class="btn-calculate" onclick="calcularAniversario()">Calcular Orçamento</button>
+                    </form>
                 </div>
-                <div id="resultContent" class="result-content"></div>
-            </div>
+            </section>
 
-            <!-- Mensagem de Erro -->
-            <div id="errorContainer" class="error-container hidden">
-                <div class="error-content">
-                    <h3>❌ Erro ao Processar</h3>
-                    <p id="errorMessage"></p>
+            <!-- EVENTOS CORPORATIVOS TAB -->
+            <section class="tab-content" id="corporativos">
+                <div class="tab-theme corporativos">
+                    <h2>🏢 Planejamento de Evento Corporativo</h2>
+                    <form class="event-form">
+                        <div class="form-group">
+                            <label for="corporativo-pessoas">Número de Pessoas:</label>
+                            <input type="number" id="corporativo-pessoas" min="1" max="500" value="150" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="corporativo-data">Data do Evento:</label>
+                            <input type="date" id="corporativo-data" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="corporativo-dias">Duração do Evento:</label>
+                            <select id="corporativo-dias">
+                                <option value="1" selected>1 Dia</option>
+                                <option value="2">2 Dias</option>
+                                <option value="3">3 Dias</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Pacote de Alimentos:</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="corporativo-buffet" value="ouro" checked>
+                                    Buffet Ouro (R$ 120/pessoa)
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="corporativo-buffet" value="premium">
+                                    Buffet Premium (R$ 160/pessoa)
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Pacote de Bebidas:</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="corporativo-bebidas" value="standard" checked>
+                                    Pacote Standard (R$ 40/pessoa)
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="corporativo-bebidas" value="premium">
+                                    Pacote Premium (R$ 70/pessoa)
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="corporativo-som">Adicionar Som e Projeção:</label>
+                            <input type="checkbox" id="corporativo-som">
+                            <span class="info-text">+R$ 1.500,00</span>
+                        </div>
+
+                        <button type="button" class="btn-calculate" onclick="calcularCorporativo()">Calcular Orçamento</button>
+                    </form>
                 </div>
-            </div>
+            </section>
 
-            <!-- Loading -->
-            <div id="loadingContainer" class="loading-container hidden">
-                <div class="spinner"></div>
-                <p>Calculando dados do evento...</p>
-            </div>
+            <!-- JANTARES COMEMORATIVOS TAB -->
+            <section class="tab-content" id="jantares">
+                <div class="tab-theme jantares">
+                    <h2>🍽️ Planejamento de Jantar Comemorativo</h2>
+                    <form class="event-form">
+                        <div class="form-group">
+                            <label for="jantar-pessoas">Número de Pessoas:</label>
+                            <input type="number" id="jantar-pessoas" min="1" max="500" value="120" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jantar-data">Data do Evento:</label>
+                            <input type="date" id="jantar-data" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jantar-dias">Duração do Evento:</label>
+                            <select id="jantar-dias">
+                                <option value="1" selected>1 Dia</option>
+                                <option value="2">2 Dias</option>
+                                <option value="3">3 Dias</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Pacote de Alimentos:</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="jantar-buffet" value="ouro" checked>
+                                    Buffet Ouro (R$ 120/pessoa)
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="jantar-buffet" value="premium">
+                                    Buffet Premium (R$ 160/pessoa)
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Pacote de Bebidas:</label>
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="jantar-bebidas" value="standard" checked>
+                                    Pacote Standard (R$ 40/pessoa)
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="jantar-bebidas" value="premium">
+                                    Pacote Premium (R$ 70/pessoa)
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="jantar-menu">Adicionar Menu Especial:</label>
+                            <input type="checkbox" id="jantar-menu">
+                            <span class="info-text">+R$ 800,00</span>
+                        </div>
+
+                        <button type="button" class="btn-calculate" onclick="calcularJantar()">Calcular Orçamento</button>
+                    </form>
+                </div>
+            </section>
         </main>
 
-        <!-- Footer -->
-        <footer class="footer">
-            <p>🏨 Sistema de Gestão Hoteleira | Desenvolvido para Gerentes de Eventos</p>
-            <p><small>Estimativa preliminar sujeita à disponibilidade de agenda e insumos.</small></p>
-        </footer>
+        <!-- Results Section -->
+        <section class="results-section" id="results-section">
+            <div class="results-container">
+                <h2>📋 Resumo do Orçamento</h2>
+                <div class="results-content" id="results-content">
+                    <!-- Results will be inserted here -->
+                </div>
+                <div class="results-actions">
+                    <button type="button" class="btn-generate-os" onclick="gerarOS()">Gerar Ordem de Serviço</button>
+                    <button type="button" class="btn-reset" onclick="limparResultados()">Limpar</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal for OS -->
+    <div class="modal" id="os-modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="fecharOS()">&times;</span>
+            <div id="os-print" class="os-document"></div>
+            <div class="modal-actions">
+                <button type="button" class="btn-print" onclick="imprimirOS()">Imprimir</button>
+                <button type="button" class="btn-download" onclick="downloadOS()">Download PDF</button>
+                <button type="button" class="btn-close-modal" onclick="fecharOS()">Fechar</button>
+            </div>
+        </div>
     </div>
 
     <script src="app.js"></script>

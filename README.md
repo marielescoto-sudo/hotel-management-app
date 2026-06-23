@@ -1,7 +1,5 @@
 # 🏨 Sistema de Gestão Hoteleira - Event Management
 
-## Descrição
-
 Aplicativo de inteligência artificial para gestão de eventos hoteleiros, desenvolvido especificamente para ajudar gerentes de eventos a planejar, calcular insumos e gerar Ordens de Serviço (O.S.) instantâneas.
 
 ## 🎯 Objetivo Principal
@@ -10,20 +8,20 @@ Processar dados de eventos, calcular quantidades exatas de alimentos e bebidas, 
 
 ## 📊 Público-Alvo e Abas Principais
 
-1. **Casamentos** - Eventos sofisticados e personalizados
-2. **Aniversários** - Celebrações diversas
-3. **Eventos Corporativos** - Reuniões, conferências e seminários
-4. **Jantares Comemorativos** - Jantares temáticos e corporativos
+- 💒 **Casamentos** - Eventos sofisticados e personalizados (Branco, Dourado e Rosas)
+- 🎂 **Aniversários** - Celebrações diversas (Confetes e Chapéus Coloridos)
+- 🏢 **Eventos Corporativos** - Reuniões, conferências e seminários (Branco, Preto e Dourado)
+- 🍽️ **Jantares Comemorativos** - Jantares temáticos e corporativos (Branco e Azul Bebê)
 
 ## 📈 Métricas de Consumo Padrão
 
 ### Alimentos
-- **Consumo por Pessoa:** 400g de comida (entradas + prato principal + sobremesa)
+- **Consumo por Pessoa:** 400g (entradas + prato principal + sobremesa)
 
 ### Bebidas (Festa de até 5h)
-- Cerveja: 600ml por pessoa
-- Refrigerante/Água: 400ml por pessoa
-- Vinho/Espumante: 1 garrafa para cada 3 pessoas
+- **Cerveja:** 600ml por pessoa
+- **Refrigerante/Água:** 400ml por pessoa
+- **Vinho/Espumante:** 1 garrafa para cada 3 pessoas
 
 ### Preços Base
 - **Buffet Ouro:** R$ 120,00/pessoa
@@ -34,11 +32,11 @@ Processar dados de eventos, calcular quantidades exatas de alimentos e bebidas, 
 
 ## ⚙️ Restrições Operacionais
 
-✅ **Permitido:**
+### ✅ Permitido:
 - Máximo 10% de desconto na diária do salão para eventos de 2+ dias
 - Sugerir espaços com capacidade >= número de participantes
 
-❌ **Proibido:**
+### ❌ Proibido:
 - Descontos em Alimentos & Bebidas (A&B)
 - Descontos em serviços de TI/Som
 - Sugerir salas menores que o número de participantes
@@ -48,10 +46,7 @@ Processar dados de eventos, calcular quantidades exatas de alimentos e bebidas, 
 1. Selecione a aba de tipo de evento
 2. Insira o número de pessoas e data do evento
 3. Escolha os pacotes de alimentos e bebidas
-4. O sistema calcula automaticamente:
-   - Quantidades totais necessárias
-   - Preços por pessoa
-   - Valor total consolidado
+4. O sistema calcula automaticamente as quantidades e preços
 5. Gere a Ordem de Serviço (O.S.) pronta para enviar ao cliente
 
 ## 📁 Estrutura do Projeto
@@ -65,7 +60,8 @@ hotel-management-app/
 ├── backend/
 │   ├── server.js
 │   ├── calculator.js
-│   └── database.js
+│   ├── database.js
+│   └── routes.js
 ├── README.md
 └── package.json
 ```
@@ -76,12 +72,17 @@ hotel-management-app/
 - **Backend:** Node.js, Express
 - **Database:** JSON (simulado)
 
-## 📝 Exemplo de Uso
+## 📌 Instalação e Execução
 
-**Input:** [Aba: Jantares Comemorativos] - Calcular banquete para 200 pessoas
+```bash
+# Instalar dependências
+npm install
 
-**Output:** O.S. com cálculos completos e valor total acertado
+# Iniciar servidor (desenvolvimento)
+npm run dev
 
----
+# Iniciar servidor (produção)
+npm start
+```
 
-**Nota:** Estimativa preliminar sujeita à disponibilidade de agenda e insumos.
+Acesse: `http://localhost:3000`
